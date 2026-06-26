@@ -1,0 +1,28 @@
+{
+  "name": "web-tests",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mave51/web-tests.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Mave51/web-tests/issues"
+  },
+  "homepage": "https://github.com/Mave51/web-tests#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.61.0",
+    "@reportportal/agent-js-playwright": "^5.4.1",
+    "@types/node": "^26.0.0",
+    "dotenv": "^17.4.2"
+  }
+}
