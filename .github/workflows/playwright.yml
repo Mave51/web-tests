@@ -17,8 +17,18 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
+    - name: Validate ReportPortal secret
+      run: |
+        node -e "const key = process.env.REPORTPORTAL_API_KEY?.trim(); if (!key) throw new Error('Missing REPORTPORTAL_API_KEY secret'); if (key.startsWith('Bearer ')) throw new Error('REPORTPORTAL_API_KEY should contain the raw API key, without Bearer prefix'); if (key.startsWith('\"') || key.endsWith('\"')) throw new Error('REPORTPORTAL_API_KEY should not include quotes'); console.log('REPORTPORTAL_API_KEY is configured');"
+      env:
+        REPORTPORTAL_API_KEY: ${{ secrets.REPORTPORTAL_API_KEY }}
     - name: Run Playwright tests
       run: npx playwright test
+      env:
+        REPORTPORTAL_API_KEY: ${{ secrets.REPORTPORTAL_API_KEY }}
+        REPORTPORTAL_ENDPOINT: https://demo.reportportal.io/api/v2
+        REPORTPORTAL_PROJECT: mave51_personal
+        REPORTPORTAL_LAUNCH: "GitHub Actions #${{ github.run_number }}"
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
