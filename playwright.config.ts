@@ -9,7 +9,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(__dirname, '.env'), quiet: true });
 
 const reportPortalConfig = {
-  apiKey: process.env.REPORTPORTAL_API_KEY,
+  apiKey: process.env.REPORTPORTAL_API_KEY?.trim(),
   endpoint: process.env.REPORTPORTAL_ENDPOINT ?? 'https://demo.reportportal.io/api/v2',
   project: process.env.REPORTPORTAL_PROJECT ?? 'mave51_personal',
   launch: process.env.REPORTPORTAL_LAUNCH ?? 'Playwright tests',
