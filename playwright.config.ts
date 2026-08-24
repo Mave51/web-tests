@@ -23,9 +23,7 @@ const reportPortalConfig = {
 };
 
 const shouldUseReportPortal =
-  !!reportPortalConfig.apiKey &&
-  !!reportPortalConfig.endpoint &&
-  !!reportPortalConfig.project;
+  !!reportPortalConfig.apiKey && !!reportPortalConfig.endpoint && !!reportPortalConfig.project;
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -37,10 +35,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: shouldUseReportPortal
-    ? [
-        ['html'],
-        ['@reportportal/agent-js-playwright', reportPortalConfig],
-      ]
+    ? [['html'], ['@reportportal/agent-js-playwright', reportPortalConfig]]
     : [['html']],
   use: {
     baseURL: 'https://automationexercise.com/',
